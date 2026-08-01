@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registre des aventuriers</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sheet.css">
+    <link rel="stylesheet" href="css/spells.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-symbol">D20</div>
+
+                <div class="brand-copy">
+                    <strong>Registre des aventuriers</strong>
+                    <span>Fiches de personnages</span>
+                </div>
+            </div>
+
+            <nav class="character-navigation" aria-label="Liste des personnages">
+                <div class="navigation-heading">
+                    <p class="navigation-title">Personnages</p>
+                    <a class="add-character-button" href="ajouter-personnage.html" aria-label="Ajouter un personnage">+</a>
+                </div>
+                <div class="character-list" id="character-list"></div>
+            </nav>
+
+            <div class="storage-notice">
+                <strong>Sauvegarde automatique</strong>
+                Les champs modifiables sont conservés dans le navigateur du visiteur.
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="sheet-container" id="sheet-container"></div>
+        </main>
+    </div>
+
+    <script src="js/database/spells-level-0.js"></script>
+    <script src="js/database/spells-level-1.js"></script>
+    <script src="js/database/spells-level-2.js"></script>
+    <script src="js/database/spells-level-3.js"></script>
+    <script src="js/database/spells-level-4.js"></script>
+    <script src="js/database/spells-level-5.js"></script>
+    <script src="js/database/spells-level-6.js"></script>
+    <script src="js/database/spells-level-7.js"></script>
+    <script src="js/database/spells-level-8.js"></script>
+    <script src="js/database/spells-level-9.js"></script>
+    <script src="js/database/spells-custom.js"></script>
+    <script src="js/database/spell-database.js"></script>
+    <footer class="license-footer">Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC, disponible sur D&amp;D Beyond. Le SRD 5.2.1 est régi par la licence Creative Commons Attribution 4.0 International.</footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/character-manager.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/spellbook.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

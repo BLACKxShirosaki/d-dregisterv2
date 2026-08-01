@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un personnage — Registre des aventuriers</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+<body class="form-page">
+<main class="form-shell">
+    <div class="form-topbar"><a class="back-link" href="index.html">← Retour au registre</a></div>
+    <header class="form-hero"><p class="hero-eyebrow">Nouvelle fiche</p><h1>Ajouter un personnage</h1><p>Compose la fiche, puis choisis ses sorts directement dans le catalogue français du SRD 5.2.1.</p></header>
+    <form class="character-form" id="character-form">
+        <section class="form-section"><h2>Identité</h2><div class="form-grid">
+            <div class="form-field"><label for="name">Nom *</label><input id="name" name="name" required></div>
+            <div class="form-field"><label for="title">Titre ou surnom</label><input id="title" name="title"></div>
+            <div class="form-field full"><label for="image">Adresse de l’image</label><input id="image" name="image" type="url" placeholder="https://…"></div>
+            <div class="form-field"><label for="species">Espèce *</label><input id="species" name="species" required></div>
+            <div class="form-field"><label for="className">Classe *</label><input id="className" name="className" list="class-options" required><datalist id="class-options"><option>Barde</option><option>Clerc</option><option>Druide</option><option>Ensorceleur</option><option>Magicien</option><option>Occultiste</option><option>Paladin</option><option>Rôdeur</option></datalist></div>
+            <div class="form-field"><label for="subclass">Sous-classe</label><input id="subclass" name="subclass"></div>
+            <div class="form-field"><label for="level">Niveau</label><input id="level" name="level" type="number" min="1" max="20" value="1"></div>
+            <div class="form-field"><label for="background">Historique</label><input id="background" name="background"></div>
+            <div class="form-field"><label for="alignment">Alignement</label><input id="alignment" name="alignment"></div>
+            <div class="form-field"><label for="age">Âge</label><input id="age" name="age"></div>
+            <div class="form-field"><label for="height">Taille physique</label><input id="height" name="height"></div>
+        </div></section>
+
+        <section class="form-section"><h2>Combat</h2><div class="form-grid three">
+            <div class="form-field"><label for="armorClass">Classe d’armure</label><input id="armorClass" name="armorClass" type="number" value="10"></div>
+            <div class="form-field"><label for="hpMaximum">PV maximum</label><input id="hpMaximum" name="hpMaximum" type="number" min="1" value="10"></div>
+            <div class="form-field"><label for="initiative">Initiative</label><input id="initiative" name="initiative" type="number" value="0"></div>
+            <div class="form-field"><label for="speed">Vitesse en mètres</label><input id="speed" name="speed" type="number" step="0.5" value="9"></div>
+            <div class="form-field"><label for="proficiencyBonus">Bonus de maîtrise</label><input id="proficiencyBonus" name="proficiencyBonus" type="number" value="2"></div>
+            <div class="form-field"><label for="hitDice">Dés de vie</label><input id="hitDice" name="hitDice" value="1d8"></div>
+        </div></section>
+
+        <section class="form-section"><h2>Caractéristiques</h2><div class="form-grid six">
+            <div class="form-field"><label for="strength">FOR</label><input id="strength" name="strength" type="number" value="10"></div>
+            <div class="form-field"><label for="dexterity">DEX</label><input id="dexterity" name="dexterity" type="number" value="10"></div>
+            <div class="form-field"><label for="constitution">CON</label><input id="constitution" name="constitution" type="number" value="10"></div>
+            <div class="form-field"><label for="intelligence">INT</label><input id="intelligence" name="intelligence" type="number" value="10"></div>
+            <div class="form-field"><label for="wisdom">SAG</label><input id="wisdom" name="wisdom" type="number" value="10"></div>
+            <div class="form-field"><label for="charisma">CHA</label><input id="charisma" name="charisma" type="number" value="10"></div>
+        </div></section>
+
+        <section class="form-section"><h2>Jets de sauvegarde maîtrisés</h2><div class="checkbox-grid">
+            <label class="simple-check"><input type="checkbox" name="savingThrows" value="strength"> Force</label><label class="simple-check"><input type="checkbox" name="savingThrows" value="dexterity"> Dextérité</label><label class="simple-check"><input type="checkbox" name="savingThrows" value="constitution"> Constitution</label><label class="simple-check"><input type="checkbox" name="savingThrows" value="intelligence"> Intelligence</label><label class="simple-check"><input type="checkbox" name="savingThrows" value="wisdom"> Sagesse</label><label class="simple-check"><input type="checkbox" name="savingThrows" value="charisma"> Charisme</label>
+        </div></section>
+
+        <section class="form-section"><h2>Compétences</h2><p class="form-help">Aucune, maîtrise ou expertise.</p><div class="skill-form-grid" id="skill-form-grid"></div></section>
+
+        <section class="form-section"><h2>Classe, formations et dons</h2><div class="form-grid">
+            <div class="form-field full"><label for="classFeatures">Aptitudes de classe</label><textarea id="classFeatures" name="classFeatures" placeholder="Une aptitude par ligne"></textarea></div>
+            <div class="form-field full"><label for="classTraits">Traits de classe</label><textarea id="classTraits" name="classTraits" placeholder="Un trait par ligne"></textarea></div>
+            <div class="form-field full"><label for="feats">Dons</label><textarea id="feats" name="feats" placeholder="Un don par ligne"></textarea></div>
+            <div class="form-field full"><label for="armorTraining">Formations aux armures et boucliers</label><textarea id="armorTraining" name="armorTraining"></textarea></div>
+            <div class="form-field full"><label for="weaponTraining">Maîtrises d’armes</label><textarea id="weaponTraining" name="weaponTraining"></textarea></div>
+            <div class="form-field full"><label for="toolTraining">Maîtrises d’outils et équipements</label><textarea id="toolTraining" name="toolTraining"></textarea></div>
+        </div></section>
+
+        <section class="form-section"><h2>Incantation</h2><div class="form-grid three">
+            <div class="form-field"><label for="spellcastingAbility">Caractéristique d’incantation</label><select id="spellcastingAbility" name="spellcastingAbility"><option value="—">Aucune</option><option>Intelligence</option><option>Sagesse</option><option>Charisme</option></select></div>
+            <div class="form-field"><label for="spellcastingModifier">Modificateur d’incantation</label><input id="spellcastingModifier" name="spellcastingModifier" type="number" value="0"></div>
+            <div class="form-field"><label for="spellSaveDC">DD de sauvegarde des sorts</label><input id="spellSaveDC" name="spellSaveDC" type="number" value="10"></div>
+            <div class="form-field"><label for="spellAttackBonus">Bonus d’attaque de sort</label><input id="spellAttackBonus" name="spellAttackBonus" type="number" value="0"></div>
+            <div class="form-field"><label for="preparesSpells">Fonctionnement</label><select id="preparesSpells" name="preparesSpells"><option value="false">Sorts connus</option><option value="true">Sorts préparés</option></select></div>
+        </div><h3 class="form-subtitle">Emplacements disponibles</h3><div class="slot-form-grid"><label><span>Niveau 1</span><input name="slot-1" type="number" min="0" max="9" value="0"></label><label><span>Niveau 2</span><input name="slot-2" type="number" min="0" max="9" value="0"></label><label><span>Niveau 3</span><input name="slot-3" type="number" min="0" max="9" value="0"></label><label><span>Niveau 4</span><input name="slot-4" type="number" min="0" max="9" value="0"></label><label><span>Niveau 5</span><input name="slot-5" type="number" min="0" max="9" value="0"></label><label><span>Niveau 6</span><input name="slot-6" type="number" min="0" max="9" value="0"></label><label><span>Niveau 7</span><input name="slot-7" type="number" min="0" max="9" value="0"></label><label><span>Niveau 8</span><input name="slot-8" type="number" min="0" max="9" value="0"></label><label><span>Niveau 9</span><input name="slot-9" type="number" min="0" max="9" value="0"></label></div></section>
+
+        <section class="form-section"><h2>Grimoire</h2><div class="spell-catalog-filters">
+            <div class="form-field"><label for="spell-search">Rechercher</label><input id="spell-search" placeholder="Nom du sort…"></div>
+            <div class="form-field"><label for="spell-class-filter">Classe</label><select id="spell-class-filter"><option value="">Toutes</option><option>Barde</option><option>Clerc</option><option>Druide</option><option>Ensorceleur</option><option>Magicien</option><option>Occultiste</option><option>Paladin</option><option>Rôdeur</option></select></div>
+            <div class="form-field"><label for="spell-level-filter">Niveau</label><select id="spell-level-filter"><option value="">Tous</option><option value="0">Tours de magie</option><option value="1">Niveau 1</option><option value="2">Niveau 2</option><option value="3">Niveau 3</option><option value="4">Niveau 4</option><option value="5">Niveau 5</option><option value="6">Niveau 6</option><option value="7">Niveau 7</option><option value="8">Niveau 8</option><option value="9">Niveau 9</option></select></div>
+            <div class="form-field"><label for="spell-school-filter">École</label><select id="spell-school-filter"><option value="">Toutes</option><option>Abjuration</option><option>Invocation</option><option>Divination</option><option>Enchantement</option><option>Évocation</option><option>Illusion</option><option>Nécromancie</option><option>Transmutation</option></select></div>
+        </div><div class="spell-catalog-results" id="spell-catalog-results"></div><h3 class="form-subtitle">Sorts sélectionnés</h3><div class="selected-spells" id="selected-spells"></div><input id="knownSpells" name="knownSpells" type="hidden"></section>
+
+        <section class="form-section"><h2>Histoire et informations</h2><div class="form-grid">
+            <div class="form-field full"><label for="appearance">Apparence</label><textarea id="appearance" name="appearance"></textarea></div>
+            <div class="form-field full"><label for="history">Passé et personnalité</label><textarea id="history" name="history"></textarea></div>
+            <div class="form-field full"><label for="languages">Langues</label><input id="languages" name="languages" placeholder="Commun, Elfique…"></div>
+        </div></section>
+        <div class="form-actions"><span class="form-message" id="form-message" role="alert"></span><a class="button" href="index.html">Annuler</a><button class="button button-primary" type="submit">Créer la fiche</button></div>
+    </form>
+    <p class="license-note">Cette œuvre inclut du matériel issu du SRD 5.2.1 de Wizards of the Coast LLC, régi par la licence CC-BY-4.0.</p>
+</main>
+    <script src="js/database/spells-level-0.js"></script>
+    <script src="js/database/spells-level-1.js"></script>
+    <script src="js/database/spells-level-2.js"></script>
+    <script src="js/database/spells-level-3.js"></script>
+    <script src="js/database/spells-level-4.js"></script>
+    <script src="js/database/spells-level-5.js"></script>
+    <script src="js/database/spells-level-6.js"></script>
+    <script src="js/database/spells-level-7.js"></script>
+    <script src="js/database/spells-level-8.js"></script>
+    <script src="js/database/spells-level-9.js"></script>
+    <script src="js/database/spells-custom.js"></script>
+    <script src="js/database/spell-database.js"></script>
+<script src="js/data.js"></script><script src="js/utils.js"></script><script src="js/storage.js"></script><script src="js/character-manager.js"></script><script src="js/character-form.js"></script>
+</body></html>

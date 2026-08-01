@@ -1,0 +1,43 @@
+:root {
+    --background: #f5f0e9;
+    --background-soft: #fbf8f3;
+    --surface: #ffffff;
+    --surface-warm: #fffaf5;
+
+    --text: #352e2b;
+    --text-soft: #756964;
+    --text-faint: #9d8f88;
+
+    --accent: #c56f52;
+    --accent-dark: #9f4f39;
+    --accent-soft: #f4d7c9;
+
+    --gold: #c79b54;
+    --gold-soft: #f2e4c7;
+
+    --rose: #c97b78;
+    --rose-soft: #f5dcda;
+
+    --sage: #879b7b;
+    --sage-soft: #e4eadf;
+
+    --border: #e7ddd4;
+    --border-strong: #d5c5ba;
+
+    --shadow: 0 20px 55px rgba(74, 52, 40, 0.08);
+    --shadow-small: 0 10px 30px rgba(74, 52, 40, 0.06);
+
+    --radius-large: 30px;
+    --radius-medium: 20px;
+    --radius-small: 12px;
+
+    --sidebar-width: 290px;
+
+    --font:
+        Inter,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+}
